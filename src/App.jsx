@@ -1,122 +1,244 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import Accordian from "./components/Accordian";
+import Card from "./components/card";
+import EmployeeTable from "./components/EmployeeTable";
+import ProductModal from "./components/ProductModal";
+import ProgressBar from "./components/ProgressBar";
+import ProjectCard from "./components/ProjectCard";
+import StudentCard from "./components/StudentCard";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const employees = [
+    {
+      id: 1,
+      name: "Samrudhi",
+      designation: "Manager",
+      salary: 40000,
+    },
+    {
+      id: 2,
+      name: "Vamini",
+      designation: "HR",
+      salary: 42000,
+    },
+    {
+      id: 3,
+      name: "Vrunda",
+      designation: "Developer",
+      salary: 49000,
+    },
+    {
+      id: 4,
+      name: "Rajani",
+      designation: "Admin",
+      salary: 44000,
+    },
+  ];
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <h1 className="text-center my-4">Welcome to FCT</h1>
 
-      <div className="ticks"></div>
+      {/* Match Cards */}
+      <div className="container mb-5">
+        <div className="row g-3">
+          <div className="col-md-4">
+            <Card
+              title="Today's Match NZ vs India"
+              description="Below is an example of a basic card with mixed content."
+            />
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <div className="col-md-4">
+            <Card
+              title="Today's Match NZ vs India"
+              description="Below is an example of a basic card with mixed content."
+            />
+          </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          <div className="col-md-4">
+            <Card
+              title="Today's Match NZ vs India"
+              description="Below is an example of a basic card with mixed content."
+            />
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      {/* Student Cards */}
+      <div className="container mb-5">
+        <div className="row g-3">
+          <div className="col-md-6">
+            <StudentCard
+              name="Sam Shinde"
+              course="MERN Stack"
+              duration="2hr"
+              status="Active"
+            />
+          </div>
+
+          <div className="col-md-6">
+            <StudentCard
+              name="Vamini Shinde"
+              course="Java Stack"
+              duration="2hr"
+              status="Active"
+            />
+          </div>
+
+          <div className="col-md-6">
+            <StudentCard
+              name="Vrunda Shinde"
+              course="Python Stack"
+              duration="2hr"
+              status="Active"
+            />
+          </div>
+
+          <div className="col-md-6">
+            <StudentCard
+              name="Rajani Shinde"
+              course="AI Stack"
+              duration="2hr"
+              status="No"
+            />
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      {/* Product Cards */}
+      <div className="container mb-5">
+        <div className="row g-3">
+          <div className="col-md-4">
+            <ProjectCard
+              image="https://assets.unileversolutions.com/v1/123498785.png"
+              productName="Facewash"
+              price="300 Rs."
+              available="Yes"
+            />
+          </div>
+
+          <div className="col-md-4">
+            <ProjectCard
+              image="https://assets.unileversolutions.com/v1/123498785.png"
+              productName="Facewash"
+              price="300 Rs."
+              available="Yes"
+            />
+          </div>
+
+          <div className="col-md-4">
+            <ProjectCard
+              image="https://assets.unileversolutions.com/v1/123498785.png"
+              productName="Facewash"
+              price="300 Rs."
+              available="Yes"
+            />
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      {/* FAQ and My Skills */}
+      <div className="container mt-5 mb-5">
+        <div className="row">
+          <div className="col-md-6">
+            <h1>FAQ's</h1>
+
+            <Accordian
+              id="one"
+              title="How are You?"
+              content="The animation effect of this component is dependent on the prefers-reduced-motion media query."
+            />
+          </div>
+
+          <div className="col-md-6">
+            <h2>My Skills</h2>
+
+            <ProgressBar
+              subject="HTML"
+              percent={80}
+              color="info"
+            />
+
+            <ProgressBar
+              subject="JAVA"
+              percent={60}
+              color="success"
+            />
+
+            <ProgressBar
+              subject="CSS"
+              percent={100}
+              color="warning"
+            />
+          </div>
+        </div>
+      </div>
+
+      <hr />
+      <hr />
+
+      {/* Employee Details */}
+      <div className="container mt-5 mb-5">
+        <div className="row">
+          <h2>Employee Details</h2>
+
+          <div className="col-md-12">
+            <EmployeeTable employees={employees} />
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      {/* Product Modal Buttons */}
+      <div className="container mt-4 mb-5">
+        <div className="row">
+          <div className="col-md-12">
+
+            <div className="d-flex flex-row gap-2 flex-wrap">
+
+              <ProductModal
+                id="one"
+                buttonName="btn1"
+                title="Sunscreen"
+                description="This sunscreen helps protect your skin from harmful UVA and UVB rays when used as directed. It is an important part of your daily skincare routine, especially when spending time outdoors."
+              />
+
+              <ProductModal
+                id="Two"
+                buttonName="btn2"
+                title="Facewash"
+                description="This facewash gently removes dirt, excess oil, and impurities from the skin. It helps keep your face clean, fresh, and smooth. Suitable for daily skincare."
+              />
+
+              <ProductModal
+                id="Three"
+                buttonName="btn3"
+                title="Moisturizer"
+                description="This moisturizer helps hydrate the skin and maintain its natural moisture balance. It keeps the skin soft, smooth, and comfortable throughout the day."
+              />
+
+              <ProductModal
+                id="Four"
+                buttonName="btn4"
+                title="Face Serum"
+                description="This lightweight face serum supports a healthy-looking complexion. It helps improve the appearance of skin texture and can be applied before moisturizer."
+              />
+
+            </div>
+
+          </div>
+        </div>
+      </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
