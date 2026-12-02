@@ -155,6 +155,12 @@ function App() {
               title="How are You?"
               content="The animation effect of this component is dependent on the prefers-reduced-motion media query."
             />
+
+             <Accordian
+              id="one"
+              title="How are You?"
+              content="The animation effect of this component is dependent on the prefers-reduced-motion media query."
+            />
           </div>
 
           <div className="col-md-6">
