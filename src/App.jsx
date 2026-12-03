@@ -1,250 +1,352 @@
-
-import Accordian from "./components/Accordian";
-import Card from "./components/card";
-import EmployeeTable from "./components/EmployeeTable";
-import ProductModal from "./components/ProductModal";
-import ProgressBar from "./components/ProgressBar";
-import ProjectCard from "./components/ProjectCard";
-import StudentCard from "./components/StudentCard";
-
+import Card from "./components/Card"
+import ProjectCard from "./components/ProjectCard"
+import StudentCard from "./components/StudentCard"
+import Accordian from "./components/Accordian"
+import ProgressBar from "./components/ProgressBar"
+import EmployeeTable from "./components/EmployeeTable"
+import ProductModal from "./components/ProductModal"
+import ObjectStudentProps from "./components/ObjectStudentProps"
+import EmployeeProp from "./components/EmployeeProp"
+import ArrayListProps from "./components/ArrayListProps"
+import MyButtonFunctionProps from "./components/MyButtonFunctionProps"
+import DispalyStdentNameProps from "./components/DispalyStdentNameProps"
+import BooleanButtonDisable from "./components/BooleanButtonDisable"
+import PassingNullProps from "./components/PassingNullProps"
 function App() {
-  const employees = [
-    {
-      id: 1,
-      name: "Samrudhi",
-      designation: "Manager",
-      salary: 40000,
-    },
-    {
-      id: 2,
-      name: "Vamini",
-      designation: "HR",
-      salary: 42000,
-    },
-    {
-      id: 3,
-      name: "Vrunda",
-      designation: "Developer",
-      salary: 49000,
-    },
-    {
-      id: 4,
-      name: "Rajani",
-      designation: "Admin",
-      salary: 44000,
-    },
-  ];
+// const employees =[
+//   {
+//     id:1,
+//     name:"Sonal Kumbhar",
+//     designation:"React Developer",
+//     salary:50000
+
+//   },
+//   {
+//     id:2,
+//     name:"Samruddhi Shinde",
+//     designation:"java Developer",
+//     salary:55000
+
+//   },
+//   {
+//     id:3,
+//     name:"Sanika Lad",
+//     designation:"CSS Developer",
+//     salary:60000
+
+//   },
+//   {
+//     id:4,
+//     name:"Omkar Patil",
+//     designation:"Frontend Developer",
+//     salary:70000
+
+//   }
+
+// ]
+
+const studentData ={
+  name: "Sam",
+  rollNo: 201,
+  city: "Pune",
+  course: "MERN"
+}
+
+const studentData1 ={
+  name: "Sam",
+  rollNo: 201,
+  city: "Pune",
+  course: "MERN"
+}
+
+const studentData2 ={
+  name: "Sam",
+  rollNo: 201,
+  city: "Pune",
+  course: "MERN"
+}
+
+
+const employeData={
+  name :"Sonal",
+  Salary: 30000,
+  age: 22,
+  city:"Sangali"
+}
+
+const employeData1={
+  name :"Sonal",
+  Salary: 30000,
+  age: 22,
+  city:"Sangali"
+}
+
+const employeData2={
+  name :"Sonal",
+  Salary: 30000,
+  age: 22,
+  city:"Sangali"
+}
+
+const techList =["HTML","JAVA", "Python","Node JS", "Express JS"];
+
+
+function showMeassge(){
+  alert("This is React js");
+}
+
+function showMeassge1(){
+  alert("This is Express js");
+}
+
+
+function dispalyStudent(name){
+  alert("Student Name" +name);
+}
 
   return (
     <>
-      <h1 className="text-center my-4">Welcome to FCT</h1>
-
-      {/* Match Cards */}
-      <div className="container mb-5">
-        <div className="row g-3">
+      <h1>Welcome to Concepts</h1>
+      {/* <div className="container">
+        <div className="row">
           <div className="col-md-4">
-            <Card
-              title="Today's Match NZ vs India"
-              description="Below is an example of a basic card with mixed content."
-            />
+            <Card title="Todays match Nz vs India" description="This is a simple card. lorem ipsum dolor sit amet." />
           </div>
-
           <div className="col-md-4">
-            <Card
-              title="Today's Match NZ vs India"
-              description="Below is an example of a basic card with mixed content."
-            />
+            <Card title="Todays match Nz vs India" description="This is a simple card. lorem ipsum dolor sit amet." />
           </div>
-
           <div className="col-md-4">
-            <Card
-              title="Today's Match NZ vs India"
-              description="Below is an example of a basic card with mixed content."
-            />
+            <Card title="Todays match Nz vs India" description="This is a simple card. lorem ipsum dolor sit amet." />
           </div>
         </div>
-      </div>
+      </div> */}
 
-      <hr />
-
-      {/* Student Cards */}
-      <div className="container mb-5">
-        <div className="row g-3">
-          <div className="col-md-6">
-            <StudentCard
-              name="Sam Shinde"
-              course="MERN Stack"
-              duration="2hr"
-              status="Active"
-            />
-          </div>
-
-          <div className="col-md-6">
-            <StudentCard
-              name="Vamini Shinde"
-              course="Java Stack"
-              duration="2hr"
-              status="Active"
-            />
-          </div>
-
-          <div className="col-md-6">
-            <StudentCard
-              name="Vrunda Shinde"
-              course="Python Stack"
-              duration="2hr"
-              status="Active"
-            />
-          </div>
-
-          <div className="col-md-6">
-            <StudentCard
-              name="Rajani Shinde"
-              course="AI Stack"
-              duration="2hr"
-              status="No"
-            />
-          </div>
-        </div>
-      </div>
-
-      <hr />
-
-      {/* Product Cards */}
-      <div className="container mb-5">
-        <div className="row g-3">
-          <div className="col-md-4">
-            <ProjectCard
-              image="https://assets.unileversolutions.com/v1/123498785.png"
-              productName="Facewash"
-              price="300 Rs."
-              available="Yes"
-            />
-          </div>
-
-          <div className="col-md-4">
-            <ProjectCard
-              image="https://assets.unileversolutions.com/v1/123498785.png"
-              productName="Facewash"
-              price="300 Rs."
-              available="Yes"
-            />
-          </div>
-
-          <div className="col-md-4">
-            <ProjectCard
-              image="https://assets.unileversolutions.com/v1/123498785.png"
-              productName="Facewash"
-              price="300 Rs."
-              available="Yes"
-            />
-          </div>
-        </div>
-      </div>
-
-      <hr />
-
-      {/* FAQ and My Skills */}
-      <div className="container mt-5 mb-5">
+      <hr>
+      </hr>
+      <div className="container">
         <div className="row">
           <div className="col-md-6">
-            <h1>FAQ's</h1>
-
-            <Accordian
-              id="one"
-              title="How are You?"
-              content="The animation effect of this component is dependent on the prefers-reduced-motion media query."
-            />
-
-             <Accordian
-              id="one"
-              title="How are You?"
-              content="The animation effect of this component is dependent on the prefers-reduced-motion media query."
-            />
+            <StudentCard name="Sonal Kumbhar" course="React" duration="3 months" status="Active" />
           </div>
 
           <div className="col-md-6">
-            <h2>My Skills</h2>
+            <StudentCard name="Neha Marathe" course="marn" duration="2 months" status="deactive" />
+          </div>
 
-            <ProgressBar
-              subject="HTML"
-              percent={80}
-              color="info"
-            />
+          <div className="col-md-6">
+            <StudentCard name="Sanika Lad" course="html" duration="1 months" status="Active" />
+          </div>
 
-            <ProgressBar
-              subject="JAVA"
-              percent={60}
-              color="success"
-            />
-
-            <ProgressBar
-              subject="CSS"
-              percent={100}
-              color="warning"
-            />
+          <div className="col-md-6">
+            <StudentCard name="Omkar patil" course="css" duration="4 months" status="deactive" />
           </div>
         </div>
       </div>
 
-      <hr />
-      <hr />
-
-      {/* Employee Details */}
-      <div className="container mt-5 mb-5">
+      <div className="container">
         <div className="row">
-          <h2>Employee Details</h2>
-
-          <div className="col-md-12">
-            <EmployeeTable employees={employees} />
+          <div className="col-md-6">
+            <ProjectCard image="https://media.istockphoto.com/id/520700958/photo/beautiful-flowers-background.jpg?s=612x612&w=0&k=20&c=A7WF8MScj3YNBTA-qFQEKm-Xphzmi_mfaOqjq27--j4=" productName="Flower" price={10} available={true} />
           </div>
-        </div>
-      </div>
 
-      <hr />
+          <div className="col-md-6">
+            <ProjectCard image="https://media.istockphoto.com/id/520700958/photo/beautiful-flowers-background.jpg?s=612x612&w=0&k=20&c=A7WF8MScj3YNBTA-qFQEKm-Xphzmi_mfaOqjq27--j4=" productName="Flower" price={10} available={true} />
+          </div>
 
-      {/* Product Modal Buttons */}
-      <div className="container mt-4 mb-5">
-        <div className="row">
-          <div className="col-md-12">
+          <hr />
 
-            <div className="d-flex flex-row gap-2 flex-wrap">
+          <hr />
 
-              <ProductModal
-                id="one"
-                buttonName="btn1"
-                title="Sunscreen"
-                description="This sunscreen helps protect your skin from harmful UVA and UVB rays when used as directed. It is an important part of your daily skincare routine, especially when spending time outdoors."
-              />
+          <div className="container mt-4">
+            <div className="row">
 
-              <ProductModal
-                id="Two"
-                buttonName="btn2"
-                title="Facewash"
-                description="This facewash gently removes dirt, excess oil, and impurities from the skin. It helps keep your face clean, fresh, and smooth. Suitable for daily skincare."
-              />
+              {/* Left Side - Accordion */}
+              <div className="col-md-6">
 
-              <ProductModal
-                id="Three"
-                buttonName="btn3"
-                title="Moisturizer"
-                description="This moisturizer helps hydrate the skin and maintain its natural moisture balance. It keeps the skin soft, smooth, and comfortable throughout the day."
-              />
+                <h2>Frequently Asked Questions</h2>
 
-              <ProductModal
-                id="Four"
-                buttonName="btn4"
-                title="Face Serum"
-                description="This lightweight face serum supports a healthy-looking complexion. It helps improve the appearance of skin texture and can be applied before moisturizer."
-              />
+                <Accordian
+                  id="1"
+                  title="How it works?"
+                  content="Bootstrap is a powerful, feature-packed frontend toolkit. Build anything—from prototype to production—in minutes."
+                />
+
+                <Accordian
+                  id="2"
+                  title="What is React?"
+                  content="React is a JavaScript library used to build interactive and reusable user interfaces."
+                />
+
+              </div>
+
+              {/* Right Side - My Skills */}
+              <div className="col-md-6">
+
+                <h2>My Skills</h2>
+
+                <ProgressBar
+                  subject="HTML"
+                  percent={80}
+                  color="info"
+                />
+
+                <ProgressBar
+                  subject="JAVA"
+                  percent={60}
+                  color="success"
+                />
+
+                <ProgressBar
+                  subject="CSS"
+                  percent={100}
+                  color="warning"
+                />
+
+              </div>
 
             </div>
-
           </div>
         </div>
       </div>
+      
+      <hr></hr>
+      {/* <div className="container">
+        <div className="row">
+          <h2>Employee Details</h2>
+          <div className="com-md-12">
+            <EmployeeTable employee ={employees} />
+          </div>
+        </div>
+      </div> */}
+
+      <hr />
+
+
+<div className="container mt-4">
+    <h2 className="text-center mb-4">Product Details</h2>
+
+    <div className="row">
+
+        <div className="col-md-4">
+            <ProductModal
+                id="one"
+                title="Product 1"
+                productname="Laptop"
+                description="This is a high-performance laptop."
+                buttonname="Buy Now"
+            />
+        </div>
+
+        <div className="col-md-4">
+            <ProductModal
+                id="two"
+                title="Product 2"
+                productname="Mobile"
+                description="This is a latest smartphone."
+                buttonname="Add to Cart"
+            />
+        </div>
+
+        <div className="col-md-4">
+            <ProductModal
+                id="three"
+                title="Product 3"
+                productname="Headphones"
+                description="These are wireless headphones."
+                buttonname="View Details"
+            />
+        </div>
+
+    </div>
+</div>
+
+<hr />
+<div className="container">
+  <div className="row">
+    <h2>Student Inforamation</h2>
+  <div className="col-md-3">
+      <ObjectStudentProps student={studentData}/>
+  </div>
+
+  <div className="col-md-3">
+      <ObjectStudentProps student={studentData1}/>
+  </div>
+
+  <div className="col-md-3">
+      <ObjectStudentProps student={studentData2}/>
+  </div>
+  </div>
+</div>
+<hr /> <hr />
+
+ <div className="container">
+  <div className="row">
+    <h2>Employee Information</h2>
+    <div className="col-md-4">
+      <EmployeeProp employe={ employeData}/>
+    </div>
+
+     <div className="col-md-4">
+      <EmployeeProp employe={ employeData1}/>
+    </div>
+
+     <div className="col-md-4">
+      <EmployeeProp employe={ employeData2}/>
+    </div>
+  </div>
+ </div>
+ <hr />
+
+ <div className="container">
+  <div className="row">
+    <h1>ArrayList</h1>
+    <div className="col-md-6">
+      <ArrayListProps technologies ={ techList }/>
+    </div>
+  </div>
+ </div>
+  <hr/> <hr />
+
+  <div className="container">
+    <div className="row">
+      <div className="col-md-2">
+     <MyButtonFunctionProps handleClick={showMeassge}/>
+      </div>
+
+      <div className="col-md-2">
+     <MyButtonFunctionProps handleClick={showMeassge1}/>
+      </div>
+
+      <div className="col-md-2">
+     <DispalyStdentNameProps name="Prathmesh Patil" showDetails={dispalyStudent}/>
+      </div>
+
+      <div className="col-md-2">
+     <DispalyStdentNameProps name="Vamini Shinde" showDetails={dispalyStudent}/>
+      </div>
+
+
+      <div className="col-md-2">
+    <BooleanButtonDisable isDisabled={false}/>
+      </div>
+
+      <div className="col-md-2">
+    <BooleanButtonDisable isDisabled={true}/>
+      </div>
+
+       <div className="col-md-4 mb-5 mt-5">
+   <PassingNullProps name ="Vrunda"/>
+      </div>
+
+      <div className="col-md-4 mb-5 mt-5">
+   <PassingNullProps name ={null}/>
+      </div>
+    </div>
+  </div>
+
+
     </>
-  );
+  )
 }
 
-export default App;
+export default App
